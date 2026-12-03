@@ -2,7 +2,11 @@
 
 A miniature apple-grading line on one PC. Python and OpenCV grade apple photos on a simulated conveyor. A CODESYS soft PLC tracks every apple along the belt and fires the right diverter, talking to Python over Modbus TCP. A CODESYS HMI shows the line and lets an operator start, stop, reset and E-stop it.
 
-**Demo video:** [DEMO VIDEO LINK]
+**Demo video:** 
+
+https://github.com/user-attachments/assets/f9abef01-c431-451f-9ba7-bce1a1e0c287
+
+
 
 ![Conveyor running on the CODESYS PLC](docs/conveyor.png)
 ![CODESYS HMI](docs/hmi.png)
