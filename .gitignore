@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+grades*.txt
+.DS_Store
+
+# Apple photos: dataset licence is listed as "Unknown", so they are not published.
+# Keep the empty folders so the scripts still find them.
+images/raw/*
+images/sprites/*
+!images/raw/.keep
+!images/sprites/.keep
