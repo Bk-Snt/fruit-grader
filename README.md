@@ -11,14 +11,14 @@ A miniature apple-grading line on one PC. Python and OpenCV grade apple photos o
 
 ```mermaid
 flowchart LR
-    PY["Python<br/>Pygame conveyor + OpenCV grader"]
-    PLC["CODESYS soft PLC<br/>belt encoder, lane FIFOs, diverters"]
-    HMI["HMI<br/>CODESYS visualisation"]
-    PY -- "Modbus TCP: sequence no., grade, camera position" --> PLC
-    PLC -- "Modbus TCP: belt position, diverters, ack, status, counts" --> PY
-    PLC -- "counts, lamps, diverter states" --> HMI
-    HMI -- "Start, Stop, Reset, E-stop" --> PLC
+    PY["<b>Python</b><br/>Pygame conveyor<br/>+ OpenCV grader"]
+    PLC["<b>CODESYS soft PLC</b><br/>belt encoder<br/>lane FIFOs, diverters"]
+    HMI["<b>HMI</b><br/>CODESYS<br/>visualisation"]
+    PY <-->|"Modbus TCP"| PLC
+    PLC <-->|"GVL_IO"| HMI
 ```
+
+Python sends each apple's sequence number, grade and camera position. The PLC sends back belt position, diverter bits, an acknowledgement, status and counts (see the register map below). The HMI reads and writes the PLC's global variables directly.
 
 1. **Belt:** the PLC runs a virtual encoder (belt position in mm, 10 ms cycle). Python draws every apple from that position, so the picture and the PLC's tracking can never drift apart.
 2. **Camera:** when an apple reaches the camera box, Python crops it from the screen and `grader.py` measures it in HSV colour space.
