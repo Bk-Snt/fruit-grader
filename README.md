@@ -87,13 +87,13 @@ python conveyor.py            # the demo
 
 This project was built with AI assistance. Claude (Anthropic) wrote most of the Python and PLC code from my brief, and I directed and integrated it. My part:
 
-- defined the project and its goal: a demo of a fruit grading line like the ones MAF-RODA builds;
+- defined the project and its goal: a demo of a basic fruit grading line;
 - sourced and organised the 30 test photos;
 - installed and configured CODESYS, the soft PLC, the Ethernet adapter and the Modbus TCP server, and mapped the registers;
 - built the HMI in CODESYS visualisation;
 - tested the whole chain end to end on the soft PLC, and debugged setup problems along the way;
 - reviewed the grades and found faults, including rotten apples graded Premium and a leaf skewing one apple's size, then had the rules reworked and set the final thresholds myself;
-- worked through every line of the code so I can explain how it works.
+- worked through the code to verify output.
 
 ## Limitations and next steps
 
